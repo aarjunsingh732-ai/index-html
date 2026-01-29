@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ananya 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #ffe0ec, transparent 40%),
+    radial-gradient(circle at bottom right, #ffd6f0, transparent 40%),
+    linear-gradient(135deg, #ff9ecb, #ff6fae);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+  color: #5a0032;
+}
+
+/* floating doodles */
+.doodle {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.25;
+  animation: float 9s linear infinite;
+}
+@keyframes float {
+  from { transform: translateY(110vh) rotate(0deg); }
+  to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+/* sketch border animation */
+.card {
+  background: #fffafc;
+  width: 92%;
+  max-width: 420px;
+  padding: 30px 22px 34px;
+  border-radius: 30px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: popIn 0.8s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  border: 3px dashed #ff9ecb;
+  animation: draw 2.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1000; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Polaroid */
+.photo-frame {
+  background: white;
+  padding: 10px 10px 22px;
+  border-radius: 10px;
+  display: inline-block;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+  transform: rotate(-2deg);
+  margin-bottom: 16px;
+}
+
+.photo-frame img {
+  width: 135px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  margin: 12px 0;
+}
+
+p {
+  font-size: 1.05rem;
+  margin: 18px 0 26px;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 18px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover { transform: scale(1.05); }
+
+.yes {
+  background: linear-gradient(135deg, #ffb3d9, #ff6fae);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(255,105,180,0.4);
+}
+
+.no {
+  background: #f3e0ea;
+  color: #7a003f;
+}
+
+/* confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: hsl(var(--h), 80%, 60%);
+  animation: confetti 3s linear forwards;
+}
+@keyframes confetti {
+  from { transform: translateY(-10vh) rotate(0); }
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  animation: boom 1s ease-out forwards;
+}
+@keyframes boom {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(15); opacity: 0; }
+}
+
+/* tears */
+.tear {
+  position: absolute;
+  font-size: 24px;
+  animation: tear 2s infinite;
+}
+@keyframes tear {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(120px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const doodles = ["💖","✨","⭐","🌸","💫","🖊️"];
+for (let i = 0; i < 26; i++) {
+  const d = document.createElement("div");
+  d.className = "doodle";
+  d.innerHTML = doodles[Math.floor(Math.random()*doodles.length)];
+  d.style.left = Math.random()*100 + "vw";
+  d.style.animationDuration = 6 + Math.random()*6 + "s";
+  document.body.appendChild(d);
+}
+</script>
+
+<div class="card" id="content">
+  <div class="photo-frame">
+    <img src="ananya.jpg">
+  </div>
+
+  <h1>Ananya 💕</h1>
+  <p>
+    I sketched this little page just for you…<br><br>
+    Do you love me? 🥺💖
+  </p>
+
+  <button class="yes" onclick="yesLove()">Yes, always 💕</button>
+  <button class="no" onclick="noLove()">Hmm… no 🙃</button>
+</div>
+
+<script>
+function yesLove() {
+  document.getElementById("content").innerHTML = `
+    <div class="photo-frame">
+      <img src="ananya.jpg">
+    </div>
+    <h1>My Valentine 💎</h1>
+    <p>
+      You just made my whole world sparkle ✨<br><br>
+      Will you be my Valentine forever?
+    </p>
+    <div style="font-size:4rem;">💍</div>
+    <button class="yes" onclick="finalLove()">Yes 💖</button>
+  `;
+
+  for (let i = 0; i < 150; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.setProperty("--h", Math.random()*360);
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+
+  for (let i = 0; i < 6; i++) {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = 10 + Math.random()*80 + "vw";
+    f.style.top = 20 + Math.random()*40 + "vh";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }
+}
+
+function finalLove() {
+  document.getElementById("content").innerHTML = `
+    <h1>I love you 💖</h1>
+    <p style="font-size:1.2rem;">
+      I love you, <b>kuchupuchu</b> 🥹💞<br><br>
+      Always. Forever. Only you.
+    </p>
+    <div style="font-size:4rem;">💗✨💗</div>
+  `;
+}
+
+function noLove() {
+  document.getElementById("content").innerHTML = `
+    <h1>Oh no 😭</h1>
+    <p>
+      My doodle heart is crying…<br><br>
+      That option doesn’t exist 💔
+    </p>
+    <div style="font-size:3rem;">😢</div>
+    <button class="yes" onclick="location.reload()">Try again 💕</button>
+  `;
+
+  for (let i = 0; i < 12; i++) {
+    const t = document.createElement("div");
+    t.className = "tear";
+    t.innerHTML = "💧";
+    t.style.left = 45 + Math.random()*10 + "vw";
+    t.style.top = "48vh";
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
